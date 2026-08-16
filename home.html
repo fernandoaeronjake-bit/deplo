@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ's Grand Hotel & Resort</title>
+    
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            border: none;
+            outline: none;
+            scroll-behavior: smooth;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --bg-color: #060b14; 
+            --second-bg-color: #0a1128; 
+            --text-color: #ffffff;
+            --main-color: #dfb76c; 
+            --accent-color: #f7e7c4; 
+        }
+
+        html {
+            font-size: 62.5%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 10rem 9% 2rem;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 4.5rem;
+            margin-bottom: 5rem;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+        }
+
+        .heading span {
+            color: var(--main-color);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--main-color);
+            border-radius: .5rem; 
+            box-shadow: 0 0 1rem var(--main-color);
+            font-size: 1.6rem;
+            color: #060b14; 
+            letter-spacing: .1rem;
+            font-weight: 600;
+            transition: .5s ease;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 2rem var(--main-color);
+            background: #cba358;
+            color: #060b14;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 9%;
+            background: rgba(6, 11, 20, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: .1rem solid rgba(255, 255, 255, 0.05);
+            transition: .3s;
+        }
+
+        .header.sticky {
+            background: var(--second-bg-color);
+            border-bottom: .2rem solid var(--main-color);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .1rem;
+        }
+
+        .logo span {
+            color: var(--main-color);
+        }
+
+        .navbar a {
+            font-size: 1.7rem;
+            color: var(--text-color);
+            margin-left: 4rem;
+            font-weight: 500;
+            transition: .3s;
+            text-transform: uppercase;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: var(--main-color);
+        }
+
+        #menu-icon {
+            font-size: 3.6rem;
+            color: var(--text-color);
+            display: none;
+            cursor: pointer;
+        }
+
+        .home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .home-content h3 {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        .home-content h1 {
+            font-size: 5.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0.5rem 0;
+            text-transform: uppercase;
+        }
+
+        .home-content h3 span {
+            color: var(--main-color);
+            text-transform: uppercase;
+            letter-spacing: .1rem;
+        }
+
+        .home-content p {
+            font-size: 1.6rem;
+            margin: 2rem 0 3rem 0;
+            line-height: 1.6;
+            color: #b2bec3;
+        }
+
+        .social-media a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 4.5rem;
+            height: 4.5rem;
+            background: transparent;
+            border: .2rem solid var(--main-color);
+            border-radius: .5rem;
+            font-size: 2.2rem;
+            color: var(--main-color);
+            margin: 0 1.5rem 3rem 0;
+            transition: .5s ease;
+        }
+
+        .social-media a:hover {
+            background: var(--main-color);
+            color: #060b14;
+            box-shadow: 0 0 1.5rem var(--main-color);
+        }
+
+        .home-img img {
+            width: 35vw;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 2rem rgba(223, 183, 108, 0.2));
+            animation: floatImage 4s ease-in-out infinite;
+        }
+
+        @keyframes floatImage {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-2rem); }
+            100% { transform: translateY(0); }
+        }
+
+        .about {
+            background: var(--second-bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6rem;
+        }
+
+        .about-img img {
+            width: 30vw;
+            border-radius: 1rem;
+            border: .3rem solid var(--main-color);
+            box-shadow: 0 0 2rem rgba(223, 183, 108, 0.1);
+        }
+
+        .about-content h2 {
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .about-content h3 {
+            font-size: 2.6rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+        }
+
+        .about-content p {
+            font-size: 1.6rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            color: #b2bec3;
+        }
+
+        .services-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+        }
+
+        .services-container .services-box {
+            flex: 1 1 30rem;
+            background: var(--second-bg-color);
+            padding: 4rem 3rem 4rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: .2rem solid transparent;
+            transition: .5s ease;
+        }
+
+        .services-container .services-box:hover {
+            border-color: var(--main-color);
+            transform: translateY(-1rem);
+            box-shadow: 0 1rem 2rem rgba(223, 183, 108, 0.1);
+        }
+
+        .services-box i {
+            font-size: 7rem;
+            color: var(--main-color);
+        }
+
+        .services-box h3 {
+            font-size: 2.6rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .services-box p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #b2bec3;
+        }
+
+        .gallery {
+            background: var(--second-bg-color);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 2.5rem;
+        }
+
+        .gallery-box {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            height: 25rem;
+            box-shadow: 0 0 1rem rgba(0,0,0,0.5);
+        }
+
+        .gallery-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s ease;
+        }
+
+        .gallery-box:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-box .gallery-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.2), var(--second-bg-color));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: .5s ease;
+            padding: 0 4rem;
+            text-align: center;
+        }
+
+        .gallery-box:hover .gallery-layer {
+            opacity: 0.95;
+        }
+
+        .gallery-layer h4 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--main-color);
+        }
+
+        .gallery-layer p {
+            font-size: 1.4rem;
+            margin: .5rem 0 1rem;
+        }
+
+        .contact form {
+            max-width: 70rem;
+            margin: 1rem auto;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact form .input-box {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .contact form .input-box input,
+        .contact form textarea {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.6rem;
+            color: var(--text-color);
+            background: var(--second-bg-color);
+            border-radius: .5rem;
+            margin: .7rem 0;
+            border: .1rem solid rgba(255,255,255,0.1);
+        }
+
+        .contact form .input-box input:focus,
+        .contact form textarea:focus {
+            border-color: var(--main-color);
+        }
+
+        .contact form .input-box input {
+            width: 49%;
+        }
+
+        .contact form .input-box label {
+            width: 49%;
+            text-align: left;
+            font-size: 1.4rem;
+            color: var(--main-color);
+            margin-top: .5rem;
+        }
+
+        .contact form .input-box label input {
+            width: 100%;
+        }
+
+        .contact form textarea {
+            resize: none;
+        }
+
+        /* Message Box Styling para sa Status Network Response */
+        #form-result {
+            font-size: 1.6rem;
+            margin-top: 1.5rem;
+            font-weight: 500;
+        }
+        .text-success { color: #2ecc71; }
+        .text-error { color: #e74c3c; }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 2rem 9%;
+            background: var(--bg-color);
+            border-top: .1rem solid rgba(255,255,255,0.05);
+        }
+
+        .footer-text p {
+            font-size: 1.6rem;
+        }
+
+        @media (max-width: 1200px) {
+            html { font-size: 55%; }
+        }
+
+        @media (max-width: 991px) {
+            .header { padding: 2rem 3%; }
+            section { padding: 10rem 3% 2rem; }
+            .home { gap: 2rem; }
+            .about { flex-direction: column; gap: 4rem; }
+            .about-img img { width: 50vw; }
+        }
+
+        @media (max-width: 768px) {
+            #menu-icon { display: block; }
+            .navbar {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 1rem 3%;
+                background: var(--bg-color);
+                border-top: .1rem solid rgba(255,255,255,0.1);
+                display: none;
+            }
+            .navbar.active { display: block; }
+            .navbar a { display: block; font-size: 2rem; margin: 3rem 0; }
+            .home { flex-direction: column; text-align: center; }
+            .home-content h1 { font-size: 4.5rem; }
+            .home-img img { width: 70vw; margin-top: 2rem; }
+            .contact form .input-box input,
+            .contact form .input-box label { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">AJ's<span> Grand Hotel</span></a>
+        
+        <i class='bx bx-menu' id="menu-icon"></i>
+
+        <nav class="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Facilities</a>
+            <a href="#gallery">Rooms</a>
+            <a href="#contact">Book Now</a>
+        </nav>
+    </header>
+
+    <section class="home" id="home">
+        <div class="home-content">
+            <h3>Hi, It's Aeron Jake Fernando</h3>
+            <h3>I'am <span>Junior Web Developer</span></h3>
+            <h1>AJ Fernando Grand Hotel & Resort</h1>
+            <p>Welcome to AJ Grand Hotel & Resort. We have some many quality rooms and beautiful views.</p>
+            
+            <div class="social-media">
+                <a href="https://m.me/aj.fernando.1218" target="_blank">
+                    <i class="bx bxl-messenger"></i>
+                </a>
+
+                <a href="https://www.facebook.com/share/1HByi4GV4G/" target="_blank">
+                    <i class="bx bxl-facebook"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/@aj961780?_r=1&_t=ZS-96lTfsobDWa" target="_blank">
+                    <i class='bx bxl-tiktok'></i>
+                </a>
+            </div>
+            
+            <a href="#contact" class="btn">Book A Room</a>
+        </div>
+
+        <div class="home-img">
+            <img src="c:\Users\Admin\Downloads\d6a2f03a-b711-4a28-957c-4c944081a39f.jpg" alt="Luxury Hotel Main Entrance">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=600" alt="Luxury Resort Aerial View">
+        </div>
+        <div class="about-content">
+            <h2 class="heading">About <span>Us</span></h2>
+            <h3>The Standard of Pure Elegance</h3>
+            <p>Crafted digitally by Aeron Jake Fernando, this project mirrors our core values in hospitality: seamless execution, flawless design, and exceptional user satisfaction.</p>
+            <p>At our physical location, we take pride in our 5-star standard suites, masterfully curated cuisines, and fully dedicated concierges ensuring your peace of mind throughout your stay.</p>
+            <a href="#services" class="btn">Explore Amenities</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="heading">Our <span>Amenities</span></h2>
+
+        <div class="services-container">
+            <div class="services-box">
+                <i class='bx bx-wifi'></i>
+                <h3>High-Speed Wi-Fi</h3>
+                <p>Stay seamlessly connected with ultra-fast gigabit internet coverage across all rooms, lobbies, and lounges.</p>
+            </div>
+
+            <div class="services-box">
+                <i class='bx bx-swim'></i>
+                <h3>Infinity Pool</h3>
+                <p>Take a refreshing dip in our pristine temperature-controlled pools featuring scenic landscape views.</p>
+            </div>
+
+            <div class="services-box">
+                <i class='bx bx-restaurant'></i>
+                <h3>Fine Dining</h3>
+                <p>Savor gourmet standard meals prepared daily by our internationally acclaimed chefs and culinary masters.</p>
+            </div>
+
+            <div class="services-box">
+                <i class='bx bx-spa'></i>
+                <h3>Wellness Spa</h3>
+                <p>Unwind and rejuvenate your body and soul with therapeutic body oil massages and steam saunas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <h2 class="heading">Our <span>Suites</span></h2>
+
+        <div class="gallery-container">
+            <div class="gallery-box">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=500" alt="Cozy Deluxe Room Suite">
+                <div class="gallery-layer">
+                    <h4>Deluxe Room</h4>
+                    <p>Perfect for solo travelers or couples. Inclusions: King Bed, Mini-Bar, Smart TV.</p>
+                </div>
+            </div>
+
+            <div class="gallery-box">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=500" alt="Modern Executive Suite">
+                <div class="gallery-layer">
+                    <h4>Executive Suite</h4>
+                    <p>Designed for upscale premium leisure. Inclusions: Oceanside View, Lounge Area, Bath Tub.</p>
+                </div>
+            </div>
+
+            <div class="gallery-box">
+                <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=500" alt="Luxury Presidential Suite">
+                <div class="gallery-layer">
+                    <h4>Presidential Suite</h4>
+                    <p>The peak of supreme luxury stay. Inclusions: Private Jacuzzi, Fully Furnished Kitchen, 24/7 Butler Service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="heading">Reservation <span>Form</span></h2>
+
+        <form id="reservation-form">
+            <input type="hidden" name="access_key" value="40be234f-d1e6-4471-ae4c-4cf572d5eeac"> <input type="hidden" name="subject" value="New Reservation from AJ Grand Hotel Website">
+            <input type="checkbox" name="botcheck" id="" style="display: none;">
+
+            <div class="input-box">
+                <input type="text" name="Full Name" placeholder="Full Name" required>
+                <input type="email" name="Email Address" placeholder="Email Address" required>
+            </div>
+            <div class="input-box">
+                <input type="number" name="Phone Number" placeholder="Phone Number" required>
+                <input type="number" name="Number of Guests" placeholder="Number of Guests" min="1" required>
+            </div>
+            <div class="input-box">
+                <label>Check-In Date
+                    <input type="date" name="Check-In Date" required>
+                </label>
+                <label>Check-Out Date
+                    <input type="date" name="Check-Out Date" required>
+                </label>
+            </div>
+            <textarea name="Special Requests" cols="30" rows="6" placeholder="Do you have any special requests? (e.g., Airport pick-up, Extra bed, Dietary restrictions)"></textarea>
+            <input type="submit" value="Confirm Booking" class="btn" id="submit-btn">
+            
+            <div id="form-result"></div>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-text">
+            <p>Copyright &copy; 2026 AJ's Grand Hotel & Resort | All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let menuIcon = document.querySelector('#menu-icon');
+        let navbar = document.querySelector('.navbar');
+
+        menuIcon.onclick = () => {
+            menuIcon.classList.toggle('bx-x'); 
+            navbar.classList.toggle('active'); 
+        };
+
+        let sections = document.querySelectorAll('section');
+        let navLinks = document.querySelectorAll('header nav a');
+
+        window.onscroll = () => {
+            sections.forEach(sec => {
+                let top = window.scrollY;
+                let offset = sec.offsetTop - 150;
+                let height = sec.offsetHeight;
+                let id = sec.getAttribute('id');
+
+                if(top >= offset && top < offset + height) {
+                    navLinks.forEach(links => {
+                        links.classList.remove('active');
+                        document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+                    });
+                }
+            });
+
+            let header = document.querySelector('header');
+            header.classList.toggle('sticky', window.scrollY > 100);
+        };
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuIcon.classList.remove('bx-x');
+                navbar.classList.remove('active');
+            });
+        });
+
+        // BINAGO: Web3Forms AJAX script para gumana ang email reservation
+        const form = document.getElementById('reservation-form');
+        const result = document.getElementById('form-result');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // UI Feedback habang nagsesend
+            submitBtn.value = "Sending...";
+            submitBtn.style.opacity = "0.7";
+            result.className = "";
+            result.innerHTML = "Processing your booking...";
+
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+            .then(async (response) => {
+                let res = await response.json();
+                if (response.status == 200) {
+                    result.className = "text-success";
+                    result.innerHTML = "Booking request submitted successfully!";
+                    form.reset(); // I-clear ang form pagkatapos mag-success
+                } else {
+                    console.log(response);
+                    result.className = "text-error";
+                    result.innerHTML = res.message;
+                }
+            })
+            .catch(error => {
+                console.log(error);
+                result.className = "text-error";
+                result.innerHTML = "Something went wrong. Please try again later.";
+            })
+            .then(() => {
+                // Ibalik sa dati ang itsura ng Button
+                submitBtn.value = "Confirm Booking";
+                submitBtn.style.opacity = "1";
+                setTimeout(() => {
+                    result.innerHTML = "";
+                }, 5000); // Mawawala ang alert notification matapos ang 5 segundo
+            });
+        });
+    </script>
+</body>
+</html>
